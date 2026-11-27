@@ -11,6 +11,7 @@ import Profile from "./Component/Navabar/Profile.jsx"
 
 import Ragistretion from './Component/Ragistretion-Login/Ragistretion.jsx';
 import Login from './Component/Ragistretion-Login/Login.jsx';
+// import { Provider } from './Component/Store/Context.jsx';
 
 const router = createBrowserRouter([
   {path: "/", element: <App/> ,children:[
@@ -26,6 +27,8 @@ const router = createBrowserRouter([
 
  createRoot(document.getElementById("root")).render(
   <StrictMode>
+    {/* <Provider> */}
     <RouterProvider router = {router}/>
+    {/* </Provider> */}
   </StrictMode>,
 )

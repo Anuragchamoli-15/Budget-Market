@@ -11,6 +11,7 @@ function Basket() {
     )
     return (
       <>
+      <button>Clear Cart</button>
     {newList.length === 0? "Not Item Here":newList.map((item) => 
        <div className={style.cartContainer} key={item.id}>
          <div className={style.cartImg}>
@@ -23,6 +24,11 @@ function Basket() {
          </div>
        <div className={style.cardPrce}>
            <h3>Price Rs.{item.price}</h3>
+           <p>rating {item.rating.rate}</p>
+           <p>{item.rating.count}</p>
+           <button>+</button>
+           <p>quantity</p>
+           <button>-</button>
          </div>
        </div>
      )}
