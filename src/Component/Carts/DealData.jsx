@@ -1,9 +1,13 @@
 import Card from "./TrandingDeal-2";
 import style from "./Cards.module.css";
-import { useContext, useEffect, useState } from "react";
+import { useContext, useEffect,} from "react";
+import { DataContext } from "../Store";
+
 
 function ClothsCardData() {
-  const [currntData, setData,  ] = useState([]);
+     
+  const {setData,currntData} = useContext(DataContext)
+
 
   useEffect(() => {
     fetch("https://fakestoreapi.com/products")

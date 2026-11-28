@@ -1,8 +1,8 @@
-function RedusF({state,action}){
-    // console.log(action)
+function additme({state,action}){
+    console.log("item clicked")
     return (<>
     
     </>)
 }
 
-export default RedusF
+export default additme

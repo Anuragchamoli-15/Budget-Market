@@ -1,24 +1,23 @@
 import style from "./Cards.module.css";
 
 import { useContext } from "react";
-import DataContext from "../Store";
+import {DataContext} from "../Store";
+import { Link } from "react-router-dom";
 
 function Card({ data }) {
-  const { setItem, currntItem, dispatch } = useContext(DataContext);
+  const { additme,item,dispatch,setSingleItem } = useContext(DataContext);
+
 
   const handleclick = () => {
     let newData = [...currntItem, data];
     setItem(newData);
   };
-
   
-
-
-
+  
   return (
     <>
       {data.category !== "electronics" && data.category !== "jewelery" && (
-        <div className={style.card}>
+        <Link  to={"itemPage"} onClick={()=>setSingleItem(data)} className={style.card}>
           <div className={style.cardImg}>
             <img src={data.image} alt="" />
           </div>
@@ -33,7 +32,7 @@ function Card({ data }) {
             <h3>{data.price}</h3>
             <p>{data.rating.rate}</p>
           </div>
-        </div>
+        </Link>
       )}
     </>
   );

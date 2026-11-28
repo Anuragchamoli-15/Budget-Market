@@ -11,6 +11,10 @@ function Header() {
         <input type="text" id="searchBar" />
       </div>
 
+      <div>
+        <h1 className="text-amber-200 text-3xl font-bold">BUDGET MARKET</h1>
+      </div>
+
       <div className={style.headLinks}>
         <Link to="/">Home</Link>
         <Link to="basket">Basket</Link>

@@ -1,6 +1,7 @@
 import style from "./style.module.css"
 import { useContext } from "react";
-import DataContext from "../Store";
+// import DataContext from "../Store";
+import { DataContext } from "../Store";
 
 function Basket() {
     const {name ,currntItem} = useContext(DataContext)

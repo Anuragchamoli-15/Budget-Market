@@ -7,7 +7,8 @@ import Basket from './Component/Navabar/Basket.jsx';
 import  Home from "./Component/Navabar/Home.jsx"
 import WishList from "./Component/Navabar/WishList.jsx"
 import Profile from "./Component/Navabar/Profile.jsx"
-
+import Itempage from './Component/Carts/Itempage.jsx';
+import './index.css'
 
 import Ragistretion from './Component/Ragistretion-Login/Ragistretion.jsx';
 import Login from './Component/Ragistretion-Login/Login.jsx';
@@ -18,7 +19,8 @@ const router = createBrowserRouter([
     {index: true , element: <Home/>},
     {path: "wishList", element:<WishList/>},
     {path: "profile", element:<Profile/>},
-    {path: "basket", element: <Basket/>}, 
+    {path: "basket", element: <Basket/>},
+    {path: "itemPage", element:<Itempage/>} 
     
   ]},
   {path: "ragister", element: <Ragistretion/>},
@@ -30,5 +32,5 @@ const router = createBrowserRouter([
     {/* <Provider> */}
     <RouterProvider router = {router}/>
     {/* </Provider> */}
-  </StrictMode>,
+  </StrictMode>
 )

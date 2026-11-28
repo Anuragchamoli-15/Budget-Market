@@ -1,7 +1,14 @@
-import { createContext } from "react";
+import { createContext, } from "react";
+// import additme from "./Redu";
 
-const DataContext = createContext();
+export const DataContext = createContext();
 
+// function Store({ children }) {
 
-
-export default DataContext;
+// //     const [item,dispatch]= useReducer(additme, 0)
+// //   return <DataContext.Provider value={{additme,item,dispatch}}>
+// //            {children}
+// //          </DataContext.Provider>;
+// }
+ 
+// export default Store
