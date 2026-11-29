@@ -1,6 +1,6 @@
 /*============================================ Basket css code ============================================= */
 
-/* Cart Product */
+/* cart Product */
 .cartContainer {
   position: relative;
 
@@ -26,7 +26,6 @@
 
   box-sizing: border-box;
 }
-
 
 /* Image */
 .cartImg {
@@ -55,7 +54,6 @@
   padding: 10px;
   box-sizing: border-box;
 }
-
 
 /* Remove Button */
 .cartImg button {
@@ -86,7 +84,6 @@
   box-shadow: 0 0 8px rgba(255, 230, 0, 0.2);
 }
 
-
 /* Product Information */
 .cardTitle {
   flex: 1;
@@ -116,7 +113,6 @@
 
   line-height: 1.6;
 }
-
 
 /* Price */
 .cardPrce {
