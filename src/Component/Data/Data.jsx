@@ -1,4 +1,4 @@
-import Card from "../cart/cart";
+import Card from "../cart/Cart";
 import { useContext, useEffect, useState } from "react";
 import { DataContext } from "../Store";
 
@@ -38,7 +38,7 @@ function ClothsCardData() {
 
   return (
     <>
-      <div className="w-full flex flex-nowrap gap-[25px] p-[25px] box-border overflow-x-auto overflow-y-hidden [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+      <div className=" bg-[#F8F5E9] w-full flex flex-wrap gap-[17px] p-[25px] box-border overflow-x-auto overflow-y-hidden [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
         {currntData.map((data) => (
           <Card key={data.id} data={data} />
         ))}

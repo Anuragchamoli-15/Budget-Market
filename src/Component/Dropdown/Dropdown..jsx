@@ -10,11 +10,11 @@ function Dropdown() {
   }
 
   return (
-    <div className="w-75 my-6.25 ml-auto flex flex-col gap-2.5">
+    <div className="w-75 my-6.25  ml-5  flex flex-col gap-2.5">
 
       <label
         htmlFor="categary-select"
-        className="block text-[16px] font-semibold text-[#333] mb-1"
+        className="block text-[16px] font-bold text-[19px] text-[#333] mb-1"
       >
         Select your category
       </label>
@@ -22,7 +22,7 @@ function Dropdown() {
       <select
         name="categary"
         id="categary-select"
-        className="w-full box-border py-3 px-3.5 border border-[#ccc] rounded-lg bg-white text-[#333] text-[15px] outline-none cursor-pointer transition-all duration-300 ease-in-out hover:border-[#d4af37] focus:border-[#d4af37] focus:shadow-[0_0_0_3px_rgba(212,175,55,0.15)]"
+        className="w-full box-border py-3 px-3.5 border border-[#ccc] rounded-lg bg-black text-[#fff] text-[15px] outline-none cursor-pointer transition-all duration-300 ease-in-out hover:border-[#d4af37] focus:border-[#d4af37] focus:shadow-[0_0_0_3px_rgba(212,175,55,0.15)]"
         onChange={category}
         
       >

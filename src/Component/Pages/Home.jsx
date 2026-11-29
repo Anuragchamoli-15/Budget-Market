@@ -5,7 +5,7 @@ import Dropdown from "../Dropdown/Dropdown.";
 function Home() {
   return (
     <>
-      <main className="bg-blue-300">
+      <main className=" bg-[#F8F5E9]">
         <Herocards></Herocards>
         <Dropdown></Dropdown>
         <ClothsCardData></ClothsCardData> {/* clothessection */}
