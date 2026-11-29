@@ -8,7 +8,7 @@ import HomeDecoreCard from "../HomeDecoreItems/HomeDecoreCard";
 function Home() {
   return (
     <>
-      <main>
+      <main className="bg-blue-300">
         {/* <Header></Header> */}
         <Herocards></Herocards>
         <Dropdown></Dropdown>

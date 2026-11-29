@@ -10,7 +10,7 @@ function Itempage() {
     <>
     
  
-<div className="min-h-screen w-full bg-yellow-50 px-4 py-10 sm:px-8 md:px-12 border-b border-black ">
+<div className="min-h-screen w-full bg-white px-4 py-10 sm:px-8 md:px-12 border-b border-black ">
 
   <div className="mx-auto flex max-w-7xl flex-col items-center gap-10 md:flex-row md:gap-14">
 
@@ -18,7 +18,7 @@ function Itempage() {
     <div className="flex w-full items-center justify-center rounded-2xl border-2 border-yellow-400 bg-white p-8 sm:p-12 md:sticky md:top-10 md:h-[550px] md:w-1/2 ">
 
       <img
-        src={singleItem.image}
+        src={singleItem.images[0]}
         alt={singleItem.title}
         className="h-[350px] w-full object-contain md:h-full"
       />
@@ -36,6 +36,8 @@ function Itempage() {
         {singleItem.title}
       </h1>
 
+      <p className="text-black font-bold text-[20px]">{singleItem.brand}</p>
+
       <p className="mb-7 text-base leading-7 text-gray-600">
         {singleItem.description}
       </p>
@@ -48,7 +50,7 @@ function Itempage() {
             <span
               key={star}
               className={
-                star <= Math.round(singleItem.rating.rate)
+                star <= Math.round(singleItem.rating)
                   ? "text-yellow-400"
                   : "text-gray-300"
               }
@@ -58,8 +60,9 @@ function Itempage() {
           ))}
         </div>
 
+ 
         <span className="text-sm font-semibold text-gray-500">
-          {singleItem.rating.rate} ({singleItem.rating.count} Reviews)
+          {singleItem.rating}
         </span>
 
       </div>
@@ -96,14 +99,22 @@ function Itempage() {
         <p className="flex items-center gap-3 text-sm font-medium text-black">
           🚚 Free Delivery Available
         </p>
+         <p className="flex items-center gap-3 text-sm font-medium text-black">
+          🚚  {singleItem.shippingInformation}
+        </p>
 
         <p className="flex items-center gap-3 text-sm font-medium text-black">
           🔒 Secure Payment
         </p>
 
         <p className="flex items-center gap-3 text-sm font-medium text-black">
-          ↩️ Easy Returns
+          ↩️ Return Policy: {singleItem.returnPolicy}
         </p>
+
+        <p className="flex items-center gap-3 text-sm font-medium text-black">
+          Warranty: {singleItem.warrantyInformation}
+        </p>
+
 
       </div>
 
@@ -121,20 +132,20 @@ function Itempage() {
       key={data.id}
       to="/itemPage"
       onClick={() => setSingleItem(data)}
-      className="group w-[180px] overflow-hidden rounded-xl border border-gray-200 bg-white p-3 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-yellow-400 hover:shadow-lg sm:w-[190px] md:w-[200px] lg:w-[250px]"
+      className="group w-[180px] overflow-hidden rounded-xl border border-gray-200 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-yellow-400 hover:shadow-lg sm:w-[190px] md:w-[200px] lg:w-[250px]"
     >
 
       {/* PRODUCT IMAGE */}
       <div className="flex h-[170px] items-center justify-center rounded-lg bg-gray-50 p-3">
         <img
-          src={data.image}
+          src={data.images[0]}
           alt={data.title}
           className="h-full w-full object-contain transition duration-300 group-hover:scale-105"
         />
       </div>
 
       {/* PRODUCT DETAILS */}
-      <div className="mt-3">
+      <div className="">
 
         <button className="mb-2 rounded-md bg-yellow-400 px-3 py-1 text-xs font-bold text-black transition hover:bg-yellow-500">
           Add
@@ -147,9 +158,9 @@ function Itempage() {
       </div>
 
       {/* PRICE AND RATING */}
-      <div className="mt-3 flex items-center justify-between border-t border-gray-100 pt-3">
+      <div className="mt-3 flex items-center justify-between border-t border-gray-100 ">
 
-        <h3 className="text-base font-extrabold text-black">
+        <h3 className="text-base font-extrabold text-black ">
           ${data.price}
         </h3>
 

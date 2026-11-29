@@ -19,19 +19,22 @@ function Card({ data }) {
       {data.category !== "electronics" && data.category !== "jewelery" && (
         <Link  to={"itemPage"} onClick={()=>setSingleItem(data)} className={style.card}>
           <div className={style.cardImg}>
-            <img src={data.image} alt="" />
+            <img src={data.thumbnail} alt="" />
           </div>
           <div className={style.cardTitle}>
             <button className={style.addCartBtn} onClick={handleclick}>
               Add
             </button>
             <h2>{data.title}</h2>
+            <p>{data.brand}</p>
             {/* <h3>{data.description}</h3> */}
           </div>
           <div className={style.cardPrce}>
             <h3>{data.price}</h3>
-            <p>{data.rating.rate}</p>
+            <p>{data.rating}</p>
           </div>
+          <p>{data.availabilityStatus}</p>
+
         </Link>
       )}
     </>
