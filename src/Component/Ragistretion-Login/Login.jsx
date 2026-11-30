@@ -1,79 +1,69 @@
-import {  useState } from "react";
+import {useContext, useState} from "react";
 import style from "./Style.module.css"
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { DataContext } from "../Store";
 
-function Login({setlog}) {
-  const [currntlogid, setlogid] = useState("");
-  const [currntpass, setpass] = useState("");
-  
-const navigate = useNavigate()
+function Login() {
 
-  const userid = (e) => {
-    let name = (e.target.value).trim()
-    // let name = e.target.value
-    setlogid(name);
-  };
-  const userpass = (e) => {
-    setpass(e.target.value);
-  };
-  
+  const {setloging} = useContext(DataContext)
+  const Navigate = useNavigate()
+
+  const [logid, setlogid] = useState("");
+  const [password, setpassword] = useState("");
+
+  const [submitted, setSubmitted] = useState(false);
+  const [currntloginfo, setloginfo] = useState({}); //for backend use not now
+
+
   let userinfo = {
-    name: "Anurag",
+    name: "ANURAG",
     password: "151515",
   };
 
-  const [submitted, setSubmitted] = useState(false);
-  const [currntloginfo, setloginfo] = useState({});
-  
-  
-  const loghandle = (e) => {
-    e.preventDefault();
 
-    if(currntlogid === userinfo.name && currntpass === userinfo.password){
-      setlog("log")
-      navigate("/")
+  
+  const loginghandling = (e) => {
+    e.preventDefault();
+    if(logid === userinfo.name && password === userinfo.password){
+      setloging("loging")
+      Navigate("/")
     }
 
     setSubmitted(true)
-    setloginfo({ currntlogid, currntpass });
+    setloginfo({ logid, password }); // for backend use not now
   };
   
 
   return (
     <>
-    
-  
-    <form onSubmit={loghandle}
+    <form onSubmit={loginghandling}
     className={style.loginForm}>
       <input
         type="text"
         name=""
         id=""
         placeholder="enter your email/username/Phone number"
-        onChange={userid}
+        onChange={(e)=>setlogid(e.target.value.trim().toUpperCase())}
         className={style.logInp}
       />
       <input
         type="password"
-        name=""
-        id=""
+        name="password"
+        id="password"
         placeholder="enter your Password"
-        onChange={userpass}
+        onChange={(e)=>setpassword(e.target.value)}
         className={style.logInp}
 
       />
       <p className={style.logErroInfo}>
         { submitted === true &&
-        currntlogid !== "" &&
-          currntpass !== "" &&
-          ( userinfo.name !== currntlogid || userinfo.password !== currntpass) &&
-          "user not found"}
-         
+        logid !== "" &&
+          password !== "" &&
+          ( userinfo.name !== logid || userinfo.password !== password) &&
+          "user not found"} 
       </p>
       <button className={style.logBtn}>Login </button>
-      <p>
-        don't have a account <a href="ragister">Sing up</a>
-      </p>
+      <p>don't have a account <Link to="/BudgetMarket/registerPage">Sing up</Link></p>
     </form>
 
       </>

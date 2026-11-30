@@ -1,5 +1,6 @@
 import { useState } from "react";
 import style from "./Style.module.css"
+import { Link } from "react-router-dom";
 
 function Ragistretion() {
   const user = {
@@ -61,7 +62,7 @@ function Ragistretion() {
         <input type="password" name="" id="" placeholder="Enter your Paaword" onChange={Paas} className={style.ragisInp}/>
         <p className={style.ragiInfo}>{currntpass.length <= 8 ? "password shoud be 8 charecters":null} </p>
         <button type="submit">Submit</button>
-        <p>Have a account <a href="login">Login</a></p>
+        <p>Have a account <Link to="/BudgetMarket/loginPage">Login</Link></p>
     </form>
   );
 }

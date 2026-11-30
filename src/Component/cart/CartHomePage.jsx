@@ -3,9 +3,9 @@ import { DataContext } from "../Store";
 import { Link } from "react-router-dom";
 
 function cartHomePage() {
-  const { singleItem, currntData, setSingleItem } = useContext(DataContext);
+  const { singleItem, cartData, setSingleItem } = useContext(DataContext);
   console.log(singleItem);
-  console.log(currntData);
+  // console.log(cartData);
   return (
     <>
       <div className="min-h-screen w-full bg-white px-4 py-10 sm:px-8 md:px-12 border-b border-black ">
@@ -103,8 +103,10 @@ function cartHomePage() {
         </div>
       </div>
 
+
+
       <div className="flex flex-wrap justify-center gap-5 px-5 py-8 bg-yellow-50">
-        {currntData.map((data) => (
+        {cartData.map((data) => (
           <Link
             key={data.id}
             to="/cartHomePage"

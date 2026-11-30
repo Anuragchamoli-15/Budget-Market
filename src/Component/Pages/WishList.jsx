@@ -3,9 +3,9 @@ import { useContext } from "react";
 import { DataContext } from "../Store";
 
 function WishList() {
-  const { name, currntItem } = useContext(DataContext);
+  const { name, currentCartItem } = useContext(DataContext);
 
-  let newList = currntItem.filter(
+  let newList = currentCartItem.filter(
     (item, index, array) =>
       array.findIndex((ind) => ind.id === item.id) === index,
   );
