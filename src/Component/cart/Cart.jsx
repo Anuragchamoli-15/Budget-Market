@@ -3,17 +3,28 @@ import { DataContext } from "../Store";
 import { Link } from "react-router-dom";
 
 function Card({ data }) {
-  const {setSingleItem, setCartItem,currentCartItem} = useContext(DataContext);
+  const { setSingleItem, setCartItem, currentCartItem,setWishListItem,currentWishListItem } =
+    useContext(DataContext);
 
   const handleAddClickBth = (e) => {
     e.stopPropagation();
-    e.preventDefault()
+    e.preventDefault();
     let newData = [...currentCartItem, data];
     setCartItem(newData);
-    console.log("hello add btn click")
-    console.log(currentCartItem)
+    console.log("hello add btn click");
+    console.log(currentCartItem);
   };
 
+    const handleWishListBtn = (e) => {
+    e.stopPropagation();
+    e.preventDefault();
+    let newData = [...currentWishListItem, data];
+    setWishListItem(newData);
+    console.log("hello add btn click");
+    console.log(currentCartItem);
+  };
+
+   
   return (
     <>
       {data.category !== "electronics" && data.category !== "jewelery" && (
@@ -37,6 +48,12 @@ function Card({ data }) {
                 onClick={handleAddClickBth}
               >
                 Add
+              </button>
+              <button
+                onClick={handleWishListBtn}
+                className="h-10 w-10 flex absolute top-[-236px] left-[10px] items-center justify-center rounded-full border border-gray-300 bg-white text-xl text-gray-500 shadow-sm transition-all duration-300 hover:bg-red-500 hover:text-white hover:border-red-500 active:scale-90"
+              >
+                ♥
               </button>
 
               <h2 className="m-0 text-[#f5f1e8] text-[17px] font-semibold leading-[1.3] p-0">

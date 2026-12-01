@@ -23,7 +23,6 @@ function ClothsCardData() {
       "skin-care",
       "beauty",
       "fragrances",
-      ,
       "tops",
     ],
     grocary: ["groceries", "kitchen-accessories"],
@@ -35,7 +34,7 @@ function ClothsCardData() {
   useEffect(() => {
     const productData = async () => {
       if (dropdownValue === "all") {
-        let res = await fetch(`https://dummyjson.com/products?limit=194`);
+        let res = await fetch(`https://dummyjson.com/products?limit=50`);
         let data = await res.json();
         setCartData(data.products);
         return;
