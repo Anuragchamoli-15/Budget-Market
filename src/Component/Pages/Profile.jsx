@@ -1,10 +1,16 @@
 function Profile(){
     return(
         <>
-          <h1 className="text-center text-2xl font-bold text-gray-500 mt-20 flex items-center justify-center min-h-[50vh]">
-          Profile Not Available Now
-        </h1>
+         <div>
+            <div>
+                <img src="" alt="" />
+            </div>
+            <div>
+                <h1>{"User" + crypto.randomUUID().slice(0,6) }</h1>
+            </div>
+         </div>
+         
         </>
     )
-}
+} 
 export default Profile

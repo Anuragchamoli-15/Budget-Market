@@ -13,7 +13,7 @@ function Header() {
           <img src={logo} alt="Budget Market" className="h-full" />
         </div>
         <h1 className="text-[#F0D77A] text-xl font-bold whitespace-nowrap">
-          BUDGET MARKET
+          B.M.
         </h1>
       </div>
 
@@ -24,7 +24,8 @@ function Header() {
         <input
           type="text"
           id="searchBar"
-          className="w-[220px] h-9 px-3 bg-[#1B2938] text-white border border-[#526477] rounded-lg outline-none focus:border-[#F0D77A] focus:shadow-[0_0_8px_rgba(240,215,122,0.25)]"
+          placeholder="Search your item"
+          className="w-[450px] h-9 px-3 bg-[#1B2938] text-white border border-[#526477] rounded-lg outline-none focus:border-[#F0D77A] focus:shadow-[0_0_8px_rgba(240,215,122,0.25)]"
         />
       </div>
 

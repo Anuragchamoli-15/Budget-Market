@@ -50,7 +50,7 @@ function Login() {
           className="relative h-screen w-[900px] bg-cover bg-center bg-no-repeat"
           style={{ backgroundImage: `url(${action})` }}>
           {/* Image Overlay */}
-          <div className="absolute inset-0 bg-black/40"></div>
+          <div className="absolute inset-0 bg-black/40"></div> 
 
           {/* Center Heading */}
           <div className="absolute right-[-600px] inset-0 flex flex-col items-center justify-center text-center z-10">
