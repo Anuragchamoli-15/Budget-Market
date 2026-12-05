@@ -1,5 +1,5 @@
 import Card from "../cart/Cart";
-import { useContext, useEffect,} from "react";
+import { useContext, useEffect } from "react";
 import { DataContext } from "../Store";
 
 function ClothsCardData() {
@@ -34,9 +34,15 @@ function ClothsCardData() {
   useEffect(() => {
     const productData = async () => {
       if (dropdownValue === "all") {
-        let res = await fetch(`https://dummyjson.com/products?limit=50`);
+        let res = await fetch(`https://dummyjson.com/products?limit=10`);
         let data = await res.json();
-        setCartData(data.products);
+
+        let updateProduct = data.products.map((product) => ({
+          ...product,
+          size: ["S", "M", "L", "XL"],
+          color: ["Red", "Black", "Blue", "White"],
+        }));
+        setCartData(updateProduct);
         return;
       }
       const categories = categoriData[dropdownValue] || [];
@@ -46,12 +52,32 @@ function ClothsCardData() {
         ),
       );
       let data = await Promise.all(res.map((item) => item.json()));
-      setCartData(data.flatMap((item) => item.products));
+      let finalData = data.flatMap((item) => item.products);
+      let updateFinalData = finalData.map((item) => {
+        let sizes = [];
+        let colors = ["Red", "Black", "Blue", "White"];
+
+        if (item.category === "mens-shirts") {
+          sizes = ["S", "M", "L", "XL"];
+        } else if (item.category === "mens-shoes") {
+          sizes = ["6", "7", "8", "9", "10"];
+        } else if (item.category === "tops") {
+          sizes = ["S", "M", "L", "XL"];
+        }
+
+        return {
+          ...item,
+          size: sizes,
+          color: colors,
+        };
+      });
+
+      setCartData(updateFinalData);
     };
     productData();
   }, [dropdownValue]);
 
-  // console.log(cartData);
+  console.log(cartData);
 
   return (
     <>

@@ -1,11 +1,21 @@
 import { useContext } from "react";
 import { DataContext } from "../Store";
 import { Link } from "react-router-dom";
+import { useState } from "react";
 
 function cartHomePage() {
-  const { singleItem, cartData, setSingleItem } = useContext(DataContext);
+const [selectedSize, setSelectedSize] = useState("");
+
+  const { singleItem, cartData, setSingleItem, currentCartItem, setCartItem } =
+    useContext(DataContext);
   console.log(singleItem);
   // console.log(cartData);
+
+  const handleAddBtn = () => {
+    console.log("hll");
+    setCartItem([...currentCartItem, singleItem]);
+    console.log(currentCartItem);
+  };
   return (
     <>
       <div className="min-h-screen w-full bg-white px-4 py-10 sm:px-8 md:px-12 border-b border-black ">
@@ -13,7 +23,7 @@ function cartHomePage() {
           {/* LEFT SIDE - PRODUCT IMAGE */}
           <div className="flex w-full items-center justify-center rounded-2xl border-2 border-yellow-400 bg-white p-8 sm:p-12 md:sticky md:top-10 md:h-[550px] md:w-1/2 ">
             <img
-              src={singleItem.images}
+              src={singleItem.images[0]}
               alt={singleItem.title}
               className="h-[350px] w-full object-contain md:h-full"
             />
@@ -24,19 +34,15 @@ function cartHomePage() {
             <span className="mb-5 inline-block rounded-full bg-yellow-400 px-5 py-2 text-sm font-bold text-black">
               PRODUCT DETAILS
             </span>
-
             <h1 className="mb-5 text-3xl font-extrabold leading-tight text-black md:text-4xl">
               {singleItem.title}
             </h1>
-
             <p className="text-black font-bold text-[20px]">
               {singleItem.brand}
             </p>
-
             <p className="mb-7 text-base leading-7 text-gray-600">
               {singleItem.description}
             </p>
-
             {/* RATING */}
             <div className="mb-7 flex flex-wrap items-center gap-3">
               6
@@ -59,6 +65,26 @@ function cartHomePage() {
               </span>
             </div>
 
+
+            <div className="flex flex-wrap gap-3 mt-4">
+              {singleItem.tags.includes("clothing")
+                ? singleItem.size.map((item) => (
+                    <button
+                      key={item}
+                      onClick={() => setSelectedSize(item)}
+                      className={`w-11 h-11 border rounded-lg font-semibold transition-all duration-200 cursor-pointer
+            ${
+              selectedSize === item
+                ? "bg-[#243447] text-[#F0D77A] border-[#243447] shadow-md"
+                : "bg-white text-black border-gray-400 hover:border-[#243447]"
+            }`}
+                    >
+                      {item}
+                    </button>
+                  ))
+                : null}
+            </div>
+            
             {/* PRICE */}
             <div className="mb-8 border-y border-gray-200 py-6">
               <p className="mb-2 text-sm font-bold tracking-wider text-gray-500">
@@ -69,10 +95,12 @@ function cartHomePage() {
                 ${singleItem.price}
               </h2>
             </div>
-
             {/* BUTTONS */}
             <div className="flex flex-wrap gap-4">
-              <button className="rounded-lg bg-yellow-400 px-8 py-3 font-bold text-black transition duration-300 hover:bg-yellow-500">
+              <button
+                onClick={() => handleAddBtn(singleItem)}
+                className="rounded-lg bg-yellow-400 px-8 py-3 font-bold text-black transition duration-300 hover:bg-yellow-500"
+              >
                 Add to cart
               </button>
 
@@ -80,7 +108,6 @@ function cartHomePage() {
                 Buy Now
               </button>
             </div>
-
             {/* EXTRA DETAILS */}
             <div className="mt-10 space-y-5 border-t border-gray-200 pt-7">
               <p className="flex items-center gap-3 text-sm font-medium text-black">
@@ -102,8 +129,6 @@ function cartHomePage() {
           </div>
         </div>
       </div>
-
-
 
       <div className="flex flex-wrap justify-center gap-5 px-5 py-8 bg-yellow-50">
         {cartData.map((data) => (

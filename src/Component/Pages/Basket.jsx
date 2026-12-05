@@ -4,6 +4,7 @@ import { DataContext } from "../Store";
 function Basket() {
   const { currentCartItem,setCartItem } = useContext(DataContext);
   console.log(currentCartItem);
+  console.log(typeof currentCartItem)
 
   let newList = currentCartItem.filter((item, index, array) => {
     return array.findIndex((ind) => ind.id === item.id) === index;

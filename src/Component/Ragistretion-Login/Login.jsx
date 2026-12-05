@@ -40,7 +40,7 @@ function Login() {
 
   return (
     <>
-      <div className="flex min-h-screen relative">
+      <div className="flex min-h-screen relative bg-black">
 
         <div className="w-30 h-30 absolute   right-125 top-38 rotate-15">
            <img src={cart} alt="Cart" className="w-full h-full object-contain" />
