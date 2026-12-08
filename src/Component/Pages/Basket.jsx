@@ -10,8 +10,8 @@ function Basket() {
     return array.findIndex((ind) => ind.id === item.id) === index;
   });
 
-  const [quantity, setQuantity] = useState("");
-  const handleQuantityBtns = () => {};
+  const [quantity, setQuantity] = useState(1);
+  
 
   const handleRemoveBtn = (id) => {
     let finalList = setCartItem(currentCartItem.filter((item)=> item.id !== id ))
@@ -104,16 +104,17 @@ function Basket() {
               <div className="flex items-center gap-3">
                 <button
                   className="h-7 w-7 flex items-center justify-center rounded-md bg-gray-100 text-black font-bold hover:bg-yellow-400 transition-all"
-                  onClick={handleQuantityBtns}
+                  onClick={ ()=> quantity > 0 && quantity < 10 && setQuantity(pre=>pre+1)}
                 >
                   +
                 </button>
 
-                <p className="text-sm font-bold text-black">{quantity}</p>
+                <p className="text-sm font-bold text-white">{quantity}</p>
+                
 
                 <button
                   className="h-7 w-7 flex items-center justify-center rounded-md bg-gray-100 text-black font-bold hover:bg-yellow-400 transition-all"
-                  onClick={handleQuantityBtns}
+                  onClick={()=> quantity > 1 && setQuantity(pre=>pre-1)}
                 >
                   -
                 </button>
