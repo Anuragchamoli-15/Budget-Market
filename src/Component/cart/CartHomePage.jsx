@@ -1,21 +1,72 @@
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
 import { DataContext } from "../Store";
 import { Link } from "react-router-dom";
 import { useState } from "react";
+import { useParams } from "react-router-dom";
 
 function cartHomePage() {
-const [selectedSize, setSelectedSize] = useState("");
+  const [selectedSize, setSelectedSize] = useState("");
+  let size = ["S", "M", "L", "XL", "XXL"];
 
   const { singleItem, cartData, setSingleItem, currentCartItem, setCartItem } =
     useContext(DataContext);
-  console.log(singleItem);
-  // console.log(cartData);
+  console.log(selectedSize);
 
-  const handleAddBtn = () => {
-    console.log("hll");
-    setCartItem([...currentCartItem, singleItem]);
-    console.log(currentCartItem);
-  };
+   
+ 
+const handleAddToCartBtnA = (id, size) => {
+
+  const item = cartData.find(i => i.id === id);
+  if (!item) return;
+
+  const hasSize = item.tags?.includes("clothing");
+  if (hasSize && !size){
+    alert("plese select size")
+    return;
+
+  } 
+
+  setCartItem(currentCartItem => {
+    const existing = currentCartItem.find(i =>
+      i.id === id && (!hasSize || i.size === size)
+    );
+
+    if (existing) {
+
+      return currentCartItem.map(i =>
+        i.id === id && (!hasSize || i.size === size)
+          ? { ...i, quantity: (i.quantity || 0) + 1 }
+          : i
+      );
+
+    } else {
+
+      return [
+        ...currentCartItem,
+        {
+          ...item,
+          ...(hasSize && { size: size }),
+          quantity: 1
+        }
+      ];
+
+    }
+
+  });
+};
+  const { id } = useParams();
+
+  useEffect(() => {
+    const product = cartData.find((item) => item.id === Number(id));
+    if (product) {
+      setSingleItem(product);
+    }
+    console.log(product);
+  }, [id, cartData]);
+
+  if (!singleItem || !singleItem.images) {
+    return <h2>Loading product...</h2>;
+  }
   return (
     <>
       <div className="min-h-screen w-full bg-white px-4 py-10 sm:px-8 md:px-12 border-b border-black ">
@@ -65,10 +116,9 @@ const [selectedSize, setSelectedSize] = useState("");
               </span>
             </div>
 
-
             <div className="flex flex-wrap gap-3 mt-4">
               {singleItem.tags.includes("clothing")
-                ? singleItem.size.map((item) => (
+                ? size.map((item) => (
                     <button
                       key={item}
                       onClick={() => setSelectedSize(item)}
@@ -84,7 +134,7 @@ const [selectedSize, setSelectedSize] = useState("");
                   ))
                 : null}
             </div>
-            
+
             {/* PRICE */}
             <div className="mb-8 border-y border-gray-200 py-6">
               <p className="mb-2 text-sm font-bold tracking-wider text-gray-500">
@@ -92,13 +142,13 @@ const [selectedSize, setSelectedSize] = useState("");
               </p>
 
               <h2 className="text-4xl font-extrabold text-black">
-                ${singleItem.price}
+                ₹{Math.ceil(singleItem.price * 1)}
               </h2>
             </div>
             {/* BUTTONS */}
             <div className="flex flex-wrap gap-4">
               <button
-                onClick={() => handleAddBtn(singleItem)}
+                onClick={() => handleAddToCartBtnA(singleItem.id, selectedSize)}
                 className="rounded-lg bg-yellow-400 px-8 py-3 font-bold text-black transition duration-300 hover:bg-yellow-500"
               >
                 Add to cart
@@ -134,8 +184,8 @@ const [selectedSize, setSelectedSize] = useState("");
         {cartData.map((data) => (
           <Link
             key={data.id}
-            to="/cartHomePage"
-            onClick={() => setSingleItem(data)}
+            to={`/cartHomePage${data.id}`}
+            // onClick={() => setSingleItem(data)}
             className="group w-[180px] overflow-hidden rounded-xl border border-gray-200 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-yellow-400 hover:shadow-lg sm:w-[190px] md:w-[200px] lg:w-[250px]"
           >
             {/* PRODUCT IMAGE */}

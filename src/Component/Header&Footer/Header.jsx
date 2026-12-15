@@ -6,19 +6,20 @@ import logo from "../../assets/Budget Market.png";
 function Header() {
   return (
     <header className="sticky top-0 z-[1000] py-3 sm:py-[15px] bg-[#F8F5E9]">
-      <div className="w-[95%] lg:w-[90%] mx-auto px-3 sm:px-6 bg-[#243447] border border-[#3B4B5D] rounded-[14px]">
+      <div className="w-[98%]  lg:w-[95%] mx-auto px-3 sm:px-6 bg-[#243447] border border-[#3B4B5D] rounded-[14px]">
 
-        <nav className="flex flex-wrap lg:flex-nowrap items-center justify-between gap-3 sm:gap-4 py-2">
+        <nav className="flex flex-wrap lg:flex-nowrap items-center justify-between gap-3 sm:gap-4 py-2 h-[60px]">
 
           {/* Logo */}
-          <div className="flex justify-center items-center shrink-0">
-            <div className="w-20 h-12 sm:w-30 sm:h-15">
+          <div className="flex flex-col justify-center items-center shrink-0">
+            {/* <div className="w-20 h-12 sm:w-30 sm:h-15">
               <img src={logo} alt="Budget Market" className="h-full w-full object-contain" />
-            </div>
+            </div> */}
 
             <h1 className="text-[#F0D77A] text-lg sm:text-xl font-bold whitespace-nowrap">
-              B.M.
+                शुक्र Bazaar
             </h1>
+            <p  className="text-[#F0D77A] text-[13px]">रास्ते का माल सस्ते में</p>
           </div>
 
           {/* Search */}

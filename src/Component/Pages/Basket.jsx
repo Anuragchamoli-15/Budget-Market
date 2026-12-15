@@ -1,20 +1,23 @@
-import { useContext, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { DataContext } from "../Store";
 
 function Basket() {
   const { currentCartItem,setCartItem } = useContext(DataContext);
   console.log(currentCartItem);
-  console.log(typeof currentCartItem)
+  let newList = currentCartItem
 
-  let newList = currentCartItem.filter((item, index, array) => {
-    return array.findIndex((ind) => ind.id === item.id) === index;
-  });
 
-  const [quantity, setQuantity] = useState(1);
+ console.log(currentCartItem.id,)
+
+  const handelQuantityBtn = (id,size)=>{
+    console.log(id,size)
+      
+  }
   
 
-  const handleRemoveBtn = (id) => {
-    let finalList = setCartItem(currentCartItem.filter((item)=> item.id !== id ))
+  const handleRemoveBtn = (id,size) => {
+    console.log("helo")
+    let finalList = setCartItem(currentCartItem.filter((item)=> item.id !== id && item.size !== size ))
   };
 
   return (
@@ -31,7 +34,7 @@ function Basket() {
           >
             {/* Remove Button */}
             <button
-              onClick={() =>handleRemoveBtn(item.id)}
+              onClick={() =>handleRemoveBtn(item.id , item.size)}
               className="absolute top-3 right-3 h-7 w-7 rounded-full bg-white text-black font-bold hover:bg-red-500 hover:text-white transition-all"
             >
               ×
@@ -56,26 +59,9 @@ function Basket() {
                 {item.brand}
               </h3>
 
-              <p className="text-xs text-gray-500 mt-2 line-clamp-2">
-                {item.description}
-              </p>
+              <p className="text-[20px] text-green-600 mt-2">{item.size}</p>
 
-              <p className="text-xs text-gray-600 mt-3">
-                {item.warrantyInformation}
-              </p>
-
-              <p className="text-xs text-green-600 mt-2">{item.returnPolicy}</p>
-
-              <div className="flex flex-wrap gap-2 mt-3">
-                {item.tags.map((i, index) => (
-                  <span
-                    key={index}
-                    className="text-[10px] bg-yellow-100 text-gray-800 px-2 py-1 rounded-md"
-                  >
-                    {i}
-                  </span>
-                ))}
-              </div>
+            
             </div>
 
             {/* Price & Quantity */}
@@ -84,41 +70,37 @@ function Basket() {
                 Rs. {item.price}
               </h3>
 
+                
+
               {/* Rating */}
-              <div className="flex items-center gap-1">
-                {[1, 2, 3, 4, 5].map((num) => (
-                  <span
-                    key={num}
-                    className={
-                      num <= Math.round(item.rating)
-                        ? "text-yellow-400 text-lg"
-                        : "text-gray-300 text-lg"
-                    }
-                  >
-                    ★
-                  </span>
-                ))}
-              </div>
+             
 
               {/* Quantity */}
               <div className="flex items-center gap-3">
                 <button
                   className="h-7 w-7 flex items-center justify-center rounded-md bg-gray-100 text-black font-bold hover:bg-yellow-400 transition-all"
-                  onClick={ ()=> quantity > 0 && quantity < 10 && setQuantity(pre=>pre+1)}
+                  // onClick={ ()=> quantity > 0 && quantity < 10 && setQuantity(pre=>pre+1)}
+                  onClick={()=> handelQuantityBtn(item.id,item.size)}
+                  
                 >
                   +
                 </button>
 
-                <p className="text-sm font-bold text-white">{quantity}</p>
+                <p className="text-sm font-bold text-white">{item.quantity}</p>
                 
 
                 <button
                   className="h-7 w-7 flex items-center justify-center rounded-md bg-gray-100 text-black font-bold hover:bg-yellow-400 transition-all"
-                  onClick={()=> quantity > 1 && setQuantity(pre=>pre-1)}
+                  onClick={()=> handelQuantityBtn(item.id,item.size)}
                 >
                   -
                 </button>
+
+                
               </div>
+               <h3 className="text-[15px] font-bold text-yellow-500">
+                Total {item.price*item.quantity}
+              </h3>
 
               {/* Buy Now */}
               <button

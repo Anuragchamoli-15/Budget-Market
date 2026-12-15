@@ -15,7 +15,7 @@ const router = createBrowserRouter([
         {path:"/basket", element:<Basket/>},
         {path:"/profile", element:<Profile/>},
         {path:"/wishlist", element:<WishList/>},
-        {path:"/cartHomePage", element:<CartHomePage/>},
+        {path:"/cartHomePage/:id", element:<CartHomePage/>},
         {path:"/BudgetMarket/loginPage", element: <Login/>},
         {path:"/BudgetMarket/registerPage", element: <Ragistretion/>}
     ]},
