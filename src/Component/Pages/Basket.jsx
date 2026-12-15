@@ -1,5 +1,6 @@
 import { useContext, useEffect, useState } from "react";
 import { DataContext } from "../Store";
+import { Link } from "react-router-dom";
 
 function Basket() {
   const { currentCartItem, setCartItem } = useContext(DataContext);
@@ -55,6 +56,12 @@ function Basket() {
     }
   };
 
+  let totalPro = currentCartItem.map(i => i.quantity * i.price)
+  let grandTotal = totalPro.reduce((sum,currn)=> sum + currn)
+  console.log(totalPro)
+  console.log(Math.ceil(grandTotal))
+
+
   return (
     <>
       {newList.length === 0 ? (
@@ -100,7 +107,7 @@ function Basket() {
             {/* Price & Quantity */}
             <div className="flex flex-col items-center gap-4 min-w-[140px] pt-5">
               <h3 className="text-xl font-bold text-yellow-500">
-                Rs. {item.price}
+                Rs. {Math.ceil(item.price)}
               </h3>
 
               {/* Rating */}
@@ -128,17 +135,18 @@ function Basket() {
               </h3>
 
               {/* Buy Now */}
-              <button
-                className="w-full bg-yellow-400 text-black font-bold text-sm py-2 px-4 rounded-lg hover:bg-white hover:text-black transition-all duration-300 active:scale-95"
-                onClick={() => console.log("Buy Now")}
-              >
-                Buy Now
-              </button>
             </div>
           </div>
         ))
       )}
 
+      <div className=" flex justify-end items-end mr-10  ">
+        <p className=" text-black text-[20px] font-bold p-3 bg-yellow-400 rounded-2xl border border-black">
+          Grand Total: {Math.ceil(grandTotal)}
+        </p>
+      </div>
+
+      <div className=" flex justify-center items-center gap-15">
       {newList.length > 0 && (
         <button
           onClick={() => newList.length > 0 && setCartItem([])}
@@ -147,6 +155,15 @@ function Basket() {
           Clear Cart
         </button>
       )}
+
+              <Link
+                to = "/buy"
+                className="w-[100px] bg-yellow-400 text-black font-bold text-sm py-2 px-4 rounded-lg hover:bg-white hover:text-black transition-all duration-300 active:scale-95"
+                onClick={() => console.log("Buy Now")}
+              >
+                Buy Now
+              </Link>
+      </div>
     </>
   );
 }
