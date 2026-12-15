@@ -2,22 +2,57 @@ import { useContext, useEffect, useState } from "react";
 import { DataContext } from "../Store";
 
 function Basket() {
-  const { currentCartItem,setCartItem } = useContext(DataContext);
+  const { currentCartItem, setCartItem } = useContext(DataContext);
   console.log(currentCartItem);
-  let newList = currentCartItem
+  let newList = currentCartItem;
 
+  console.log(currentCartItem.id);
 
- console.log(currentCartItem.id,)
+  const handleIncreseBtn = (id, size) => {
+    console.log("inc")
 
-  const handelQuantityBtn = (id,size)=>{
-    console.log(id,size)
-      
+    if (size) {
+      setCartItem((currentCartItem) =>
+        currentCartItem.map((i) =>
+          i.id === id && i.size === size
+            ? { ...i, quantity: Math.min(i.quantity + 1,10)   }
+            : i,
+        ),
+      );
+    } else {
+      setCartItem((currentCartItem) =>
+        currentCartItem.map((i) =>
+          i.id === id ? { ...i, quantity: Math.min(i.quantity + 1,10) } : i,
+        ),
+      );
+    }
+  };
+
+  const handelDecresBtn = (id ,size)=>{
+    console.log("dec")
+
+     if(size){
+      setCartItem(currentCartItem=> currentCartItem.map(i => 
+        i.id === id &&  i.size === size ? {...i, quantity: Math.max(i.quantity - 1,1)}: i
+      ))
+     }else{
+      setCartItem(currentCartItem=> currentCartItem.map(i => 
+        i.id === id  ? {...i, quantity: Math.max(i.quantity - 1,1) }: i
+      ))
+     }
+    
   }
-  
 
-  const handleRemoveBtn = (id,size) => {
-    console.log("helo")
-    let finalList = setCartItem(currentCartItem.filter((item)=> item.id !== id && item.size !== size ))
+  const handleRemoveBtn = (id, size) => {
+    if (size) {
+      setCartItem((currentCartItem) =>
+        currentCartItem.filter((i) => !(i.id === id && i.size === size)),
+      );
+    } else {
+      setCartItem((currentCartItem) =>
+        currentCartItem.filter((i) => i.id !== id),
+      );
+    }
   };
 
   return (
@@ -34,7 +69,7 @@ function Basket() {
           >
             {/* Remove Button */}
             <button
-              onClick={() =>handleRemoveBtn(item.id , item.size)}
+              onClick={() => handleRemoveBtn(item.id, item.size)}
               className="absolute top-3 right-3 h-7 w-7 rounded-full bg-white text-black font-bold hover:bg-red-500 hover:text-white transition-all"
             >
               ×
@@ -60,8 +95,6 @@ function Basket() {
               </h3>
 
               <p className="text-[20px] text-green-600 mt-2">{item.size}</p>
-
-            
             </div>
 
             {/* Price & Quantity */}
@@ -70,36 +103,28 @@ function Basket() {
                 Rs. {item.price}
               </h3>
 
-                
-
               {/* Rating */}
-             
 
               {/* Quantity */}
               <div className="flex items-center gap-3">
                 <button
                   className="h-7 w-7 flex items-center justify-center rounded-md bg-gray-100 text-black font-bold hover:bg-yellow-400 transition-all"
-                  // onClick={ ()=> quantity > 0 && quantity < 10 && setQuantity(pre=>pre+1)}
-                  onClick={()=> handelQuantityBtn(item.id,item.size)}
-                  
+                  onClick={() => handleIncreseBtn(item.id, item.size)}
                 >
                   +
                 </button>
 
                 <p className="text-sm font-bold text-white">{item.quantity}</p>
-                
 
                 <button
                   className="h-7 w-7 flex items-center justify-center rounded-md bg-gray-100 text-black font-bold hover:bg-yellow-400 transition-all"
-                  onClick={()=> handelQuantityBtn(item.id,item.size)}
+                  onClick={() => handelDecresBtn(item.id, item.size)}
                 >
                   -
                 </button>
-
-                
               </div>
-               <h3 className="text-[15px] font-bold text-yellow-500">
-                Total {item.price*item.quantity}
+              <h3 className="text-[15px] font-bold text-yellow-500">
+                Total  {Math.ceil(item.price * item.quantity)}
               </h3>
 
               {/* Buy Now */}
@@ -116,8 +141,9 @@ function Basket() {
 
       {newList.length > 0 && (
         <button
-          onClick={()=>newList.length > 0 && setCartItem([])}
-          className="px-5 py-2 rounded-lg bg-black text-yellow-400 font-semibold text-sm border border-yellow-400 shadow-sm transition-all duration-300 hover:bg-yellow-400 hover:text-black active:scale-95">
+          onClick={() => newList.length > 0 && setCartItem([])}
+          className="px-5 py-2 rounded-lg bg-black text-yellow-400 font-semibold text-sm border border-yellow-400 shadow-sm transition-all duration-300 hover:bg-yellow-400 hover:text-black active:scale-95"
+        >
           Clear Cart
         </button>
       )}
