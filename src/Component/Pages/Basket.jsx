@@ -56,14 +56,17 @@ function Basket() {
     }
   };
 
+  
+ 
+  
   let totalPro = currentCartItem.map(i => i.quantity * i.price)
-  setGrandTotal(totalPro.reduce((sum,currn)=> sum + currn))
+  setGrandTotal( totalPro?.reduce((sum,currn)=> sum + currn,0)||0)
  
 
 
   return (
     <>
-      {newList.length === 0 ? (
+      {currentCartItem.length === 0 ? (
         <h1 className="text-center text-2xl font-bold text-gray-500 mt-20 flex items-center justify-center min-h-[50vh]">
           Not Item Here for Shopping
         </h1>
@@ -139,11 +142,14 @@ function Basket() {
         ))
       )}
 
+{newList.length > 0 && (
       <div className=" flex justify-end items-end mr-10  ">
         <p className=" text-black text-[20px] font-bold p-3 bg-yellow-400 rounded-2xl border border-black">
           Grand Total: {Math.ceil(grandTotal)}
         </p>
       </div>
+
+)}
 
       <div className=" flex justify-center items-center gap-15">
       {newList.length > 0 && (
@@ -155,6 +161,8 @@ function Basket() {
         </button>
       )}
 
+{newList.length > 0 && (
+
               <Link
                 to = "/orderSummery"
                 className="w-[100px] bg-yellow-400 text-black font-bold text-sm py-2 px-4 rounded-lg hover:bg-white hover:text-black transition-all duration-300 active:scale-95"
@@ -162,6 +170,7 @@ function Basket() {
               >
                 Buy Now
               </Link>
+)}
       </div>
     </>
   );

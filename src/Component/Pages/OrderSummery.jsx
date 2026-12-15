@@ -23,12 +23,12 @@ function orderSummry() {
 
 
   return <div className="max-w-5xl mx-auto p-5">
-      <h2 className="text-2xl font-bold mb-6">Order Summary</h2>
+      <h2 className="text-2xl font-bold mb-6 text-yellow-400">Order Summary</h2>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {/* Left Side - Products */}
-        <div className="md:col-span-2 bg-white rounded-xl shadow p-5">
-          <h3 className="text-lg font-semibold mb-4">
+        <div className="md:col-span-2 bg-white rounded-xl shadow p-5 border border-black">
+          <h3 className="text-lg font-semibold mb-4 text-black">
             Your Products ({currentCartItem.length})
           </h3>
 
@@ -63,7 +63,7 @@ function orderSummry() {
         </div>
 
         {/* Right Side - Bill Details */}
-        <div className="bg-white rounded-xl shadow p-5 h-fit">
+        <div className="bg-white rounded-xl shadow p-5 ">
           <h3 className="text-lg font-semibold mb-5 text-black">Bill Details</h3>
 
           <div className="space-y-4 text-sm">
@@ -87,11 +87,12 @@ function orderSummry() {
 
             <div className="flex justify-between text-lg font-bold text-black">
               <span>Total Amount</span>
-              <span>₹{total}</span>
+              <span>₹{Math.ceil(total)}</span>
             </div>
           </div>
 
-          <Link to="/addresspage" className="w-full bg-yellow-400 hover:bg-yellow-500 font-semibold py-3 rounded-lg mt-6 transition">
+          <Link to="/addresspage"
+           className=" block mt-1 text-black hover:bg-yellow-500 font-semibold p-3 rounded-lg transition">
             Place Order
           </Link>
         </div>
