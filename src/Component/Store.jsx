@@ -10,6 +10,7 @@ function DataProvider({ children }) {
   const [currentWishListItem, setWishListItem] = useState([]) // wishlisht 
   const [singleItem, setSingleItem] = useState(undefined); // For single product home page
   const [cartData, setCartData] = useState([]); // Cart data
+  const [grandTotal, setGrandTotal] = useState("")
   // const [selectedSize, setSelectedSize] = useState(""); /// for size
 
   let name = "anurag";
@@ -29,7 +30,9 @@ function DataProvider({ children }) {
     setCartItem,
     name,
     currentWishListItem,
-    setWishListItem
+    setWishListItem,
+    grandTotal,
+    setGrandTotal
   };
 
   return <DataContext.Provider value={values}>{children}</DataContext.Provider>;

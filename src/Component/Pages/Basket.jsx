@@ -3,7 +3,7 @@ import { DataContext } from "../Store";
 import { Link } from "react-router-dom";
 
 function Basket() {
-  const { currentCartItem, setCartItem } = useContext(DataContext);
+  const { currentCartItem, setCartItem, grandTotal, setGrandTotal } = useContext(DataContext);
   console.log(currentCartItem);
   let newList = currentCartItem;
 
@@ -57,9 +57,8 @@ function Basket() {
   };
 
   let totalPro = currentCartItem.map(i => i.quantity * i.price)
-  let grandTotal = totalPro.reduce((sum,currn)=> sum + currn)
-  console.log(totalPro)
-  console.log(Math.ceil(grandTotal))
+  setGrandTotal(totalPro.reduce((sum,currn)=> sum + currn))
+ 
 
 
   return (
@@ -157,7 +156,7 @@ function Basket() {
       )}
 
               <Link
-                to = "/buy"
+                to = "/orderSummery"
                 className="w-[100px] bg-yellow-400 text-black font-bold text-sm py-2 px-4 rounded-lg hover:bg-white hover:text-black transition-all duration-300 active:scale-95"
                 onClick={() => console.log("Buy Now")}
               >

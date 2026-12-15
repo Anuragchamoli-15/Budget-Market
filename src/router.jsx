@@ -8,6 +8,7 @@ import Basket from "./Component/Pages/Basket.jsx";
 import WishList from "./Component/Pages/WishList.jsx"
 import Profile from "./Component/Pages/Profile.jsx";
 import CartHomePage from "./Component/cart/CartHomePage.jsx"
+import OrderSummry from "./Component/Pages/OrderSummery.jsx";
 
 const router = createBrowserRouter([
     {path:"/", element: <App/> ,children:[
@@ -17,7 +18,8 @@ const router = createBrowserRouter([
         {path:"/wishlist", element:<WishList/>},
         {path:"/cartHomePage/:id", element:<CartHomePage/>},
         {path:"/BudgetMarket/loginPage", element: <Login/>},
-        {path:"/BudgetMarket/registerPage", element: <Ragistretion/>}
+        {path:"/BudgetMarket/registerPage", element: <Ragistretion/>},
+        {path:"/orderSummery", element: <OrderSummry/>}
     ]},
 ]) 
 
